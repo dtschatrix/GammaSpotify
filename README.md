@@ -11,7 +11,7 @@ Tested only on GAMMA. Not affiliated with Spotify, YouTube or GSC.
 To play:
 
 - Anomaly 1.5.3 with the modded exes (GAMMA includes them), Mod Organizer 2, Windows
-- For Spotify: Spotify Premium and your own Spotify app registration (free, see Install)
+- For Spotify: Spotify Premium and your own Spotify app registration (free, see Install). Some accounts, mostly newer ones, get no audio (see Limitations)
 - For YouTube Music: nothing to sign up for. The daemon downloads yt-dlp and ffmpeg on first use, about 95 MB to download and 190 MB on disk (see YouTube Music)
 
 To build from source ([`docs/BUILDING.md`](docs/BUILDING.md)):
@@ -49,6 +49,8 @@ Keep the daemon running while you play. When a save is loaded the daemon window 
 
 To upgrade from 0.2, install the mod zip over the old mod (MO2 asks to replace: choose Replace) and unpack the daemon zip over the old daemon folder. The daemon asks the source question once: Enter keeps Spotify, 3 adds YouTube Music. Restart the game completely after updating the mod, as it reads its texture list at startup.
 
+To change the sources later, close the daemon and open `config.json` (see Settings) in Notepad. The sources are listed at the top under `"sources"`: change `"spotify"` to `"youtube"`, or list both as `"spotify", "youtube"`. Save and run `run.bat`; it offers to download yt-dlp and ffmpeg if they are missing.
+
 ## Use
 
 Open the PDA's Radio tab. A header shows the source. When both sources are set up, a button switches between them ("SWITCH: YOUTUBE MUSIC" or "SWITCH: SPOTIFY"). Switching stops the music and empties the list; the other source waits where you left it, and play carries on from there.
@@ -75,6 +77,7 @@ Struck through means fixed; what it does now follows.
 - Titles are transliterated to Latin letters by default (see `encoding`).
 - Spotify search returns at most 10 results per type, Spotify's own limit.
 - Up next is read-only on Spotify: the Web API cannot remove a track from Spotify's queue. On YouTube it can be edited.
+- Spotify refuses the audio key to some accounts, mostly newer ones, when they play through librespot: nothing is heard, every track is skipped, and the daemon window shows `Unable to load key ... audio key error`. It is on Spotify's side and librespot has no fix yet ([librespot#1649](https://github.com/librespot-org/librespot/issues/1649)). YouTube Music works with any account; see Install for changing the source.
 - No podcasts or local files.
 - On YouTube a track starts about two seconds after you pick it; finding the stream takes a second or so.
 - YouTube plays only through the game; there is no remote-control mode.
@@ -126,6 +129,7 @@ Do not change `chunkMs`.
 - **The PDA shows the old radio tab, but the daemon says "Game connected"**: another PDA mod took the radio tab. The daemon window says which way (`PDA hook ...` lines). Open an issue with the name of that mod.
 - **The tab shows OFFLINE and "-- radio daemon not running --"**: the daemon is not running, or `ipcDir` is not the `appdata` of the game you are running. The daemon prints the folder it watches.
 - **No sound**: check the daemon window for an error, the SFX volume, and, on Spotify, that the app shows "STALKER PDA" as the playing device. Opening the Radio tab asks for the stream again.
+- **Spotify: no sound, tracks keep skipping, the daemon shows "Unable to load key"**: Spotify refuses this account the audio key (see Limitations). Switch to YouTube Music (see Install).
 - **YouTube does not play**: "blocked for this connection" means YouTube took the connection for a bot; turn the VPN off, or wait. If tracks never start, or "Requested format is not available" shows up, run `SpotifyRadio.exe --update-youtube`.
 - **"Spotify rejected the login"**: wrong Client ID or redirect URI. Delete `tokens.json` to log in again; delete `librespot-cache` to redo librespot's login.
 - **Freeze or crash**: open an issue with the last 50 lines of `appdata\spotify_radio_cmd.txt` and what you were doing.
